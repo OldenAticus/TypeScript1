@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TypeScript Quick Revision Guide</title>
+    <meta
+      name="description"
+      content="Interactive TypeScript revision notes with examples and quick reference"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #3b82f6;
+        --primary-dark: #2563eb;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --bg-dark: #0f172a;
+        --bg-card: #1e293b;
+        --bg-code: #0f1419;
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --border: #334155;
+        --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --glow: rgba(59, 130, 246, 0.3);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg-dark);
+        color: var(--text-primary);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Background Animation */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+            circle at 20% 50%,
+            rgba(59, 130, 246, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(139, 92, 246, 0.1) 0%,
+            transparent 50%
+          );
+        z-index: -1;
+        animation: pulse 8s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.5;
+        }
+        50% {
+          opacity: 0.8;
+        }
+      }
+
+      /* Header */
+      header {
+        background: rgba(30, 41, 59, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .header-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        background: var(--accent-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .search-box {
+        flex: 1;
+        max-width: 500px;
+        position: relative;
+      }
+
+      #searchInput {
+        width: 100%;
+        padding: 0.75rem 1rem 0.75rem 2.5rem;
+        background: var(--bg-dark);
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        color: var(--text-primary);
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+      }
+
+      #searchInput:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--glow);
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: 1.1rem;
+      }
+
+      /* Container */
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      /* Stats Bar */
+      .stats-bar {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .stat-card {
+        background: var(--bg-card);
+        padding: 1.5rem;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        border-color: var(--primary);
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .stat-label {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-top: 0.25rem;
+      }
+
+      /* Section */
+      .section {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .section:hover {
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .section-header {
+        padding: 1.5rem 2rem;
+        background: rgba(59, 130, 246, 0.1);
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s ease;
+      }
+
+      .section-header:hover {
+        background: rgba(59, 130, 246, 0.15);
+      }
+
+      .section-header h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .section-icon {
+        font-size: 1.75rem;
+      }
+
+      .toggle-icon {
+        font-size: 1.5rem;
+        transition: transform 0.3s ease;
+        color: var(--primary);
+      }
+
+      .section.collapsed .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 5000px;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+      }
+
+      .section.collapsed .section-content {
+        max-height: 0;
+      }
+
+      .section-body {
+        padding: 2rem;
+      }
+
+      /* Subsection */
+      .subsection {
+        margin-bottom: 2rem;
+      }
+
+      .subsection:last-child {
+        margin-bottom: 0;
+      }
+
+      .subsection-title {
+        font-size: 1.25rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+        font-weight: 600;
+        border-left: 4px solid var(--primary);
+        padding-left: 1rem;
+      }
+
+      /* Code Block */
+      .code-block {
+        background: var(--bg-code);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin: 1rem 0;
+        position: relative;
+        font-family: "Fira Code", monospace;
+        font-size: 0.9rem;
+        line-height: 1.7;
+        overflow-x: auto;
+      }
+
+      .code-block::before {
+        content: "TypeScript";
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        background: var(--primary);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .code-line {
+        display: block;
+        padding: 0.2rem 0;
+      }
+
+      .comment {
+        color: #6a9955;
+      }
+
+      .keyword {
+        color: #569cd6;
+      }
+
+      .string {
+        color: #ce9178;
+      }
+
+      .function {
+        color: #dcdcaa;
+      }
+
+      .number {
+        color: #b5cea8;
+      }
+
+      .type {
+        color: #4ec9b0;
+      }
+
+      /* Key Point */
+      .key-point {
+        background: rgba(16, 185, 129, 0.1);
+        border-left: 4px solid var(--success);
+        padding: 1rem 1.5rem;
+        margin: 1rem 0;
+        border-radius: 8px;
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+      }
+
+      .key-point::before {
+        content: "✓";
+        color: var(--success);
+        font-weight: 700;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+      }
+
+      /* Warning */
+      .warning {
+        background: rgba(245, 158, 11, 0.1);
+        border-left: 4px solid var(--warning);
+        padding: 1rem 1.5rem;
+        margin: 1rem 0;
+        border-radius: 8px;
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+      }
+
+      .warning::before {
+        content: "⚠";
+        color: var(--warning);
+        font-weight: 700;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+      }
+
+      /* Example */
+      .example {
+        background: rgba(139, 92, 246, 0.1);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        padding: 1.5rem;
+        margin: 1rem 0;
+        border-radius: 12px;
+      }
+
+      .example-title {
+        color: #a78bfa;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .example-title::before {
+        content: "💡";
+      }
+
+      /* Summary */
+      .summary {
+        background: var(--accent-gradient);
+        padding: 2rem;
+        border-radius: 16px;
+        margin-top: 2rem;
+        color: white;
+      }
+
+      .summary h2 {
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+      }
+
+      .checklist {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 0.75rem;
+      }
+
+      .checklist-item {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+      }
+
+      .checklist-item:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateX(5px);
+      }
+
+      .checklist-item::before {
+        content: "✓";
+        color: #10b981;
+        font-weight: 700;
+        font-size: 1.25rem;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 2rem;
+        color: var(--text-muted);
+        border-top: 1px solid var(--border);
+        margin-top: 3rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .search-box {
+          max-width: 100%;
+        }
+
+        h1 {
+          font-size: 1.5rem;
+        }
+
+        .section-body {
+          padding: 1.5rem;
+        }
+
+        .stats-bar {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .section {
+        animation: fadeIn 0.5s ease forwards;
+      }
+
+      .section:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .section:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .section:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .section:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .section:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <h1>📚 TypeScript Quick Revision</h1>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search topics... (e.g., 'functions', 'generics')"
+          />
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Stats -->
+      <div class="stats-bar">
+        <div class="stat-card">
+          <div class="stat-number">10</div>
+          <div class="stat-label">Key Topics</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">25+</div>
+          <div class="stat-label">Code Examples</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Quick Tips</div>
+        </div>
+      </div>
+
+      <!-- Section 1: Basic Types -->
+      <div
+        class="section"
+        data-topic="basic types primitives string number boolean any unknown"
+      >
+        <div class="section-header" onclick="toggleSection(this)">
+          <h2><span class="section-icon">📦</span> 1. Basic Types</h2>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="section-content">
+          <div class="section-body">
+            <div class="subsection">
+              <div class="subsection-title">Primitive Types</div>
+
+              <div class="code-block">
+                <span class="code-line"
+                  ><span class="comment">// STRING - Textual data</span></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">let</span> myname:
+                  <span class="type">string</span> =
+                  <span class="string">"Rishi"</span>;</span
+                >
+
+                <span class="code-line"
+                  ><span class="comment"
+                    >// NUMBER - All numeric values</span
+                  ></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">let</span> myage:
+                  <span class="type">number</span> =
+                  <span class="number">21</span>;</span
+                >
+                <span class="code-line"
+                  ><span class="keyword">let</span> hex:
+                  <span class="type">number</span> =
+                  <span class="number">0xf00d</span>;</span
+                >
+
+                <span class="code-line"
+                  ><span class="comment"
+                    >// BOOLEAN - True/false values</span
+                  ></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">let</span> isStudent =
+                  <span class="keyword">true</span>;
+                  <span class="comment">// Type inference</span></span
+                >
+              </div>
+
+              <div class="key-point">
+                <strong>Key Point:</strong> TypeScript has a single 'number'
+                type for all numeric values (integers, floats, hex, binary,
+                octal)
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-title">Special Types</div>
+
+              <div class="code-block">
+                <span class="code-line"
+                  ><span class="comment"
+                    >// ANY - Disables type checking ⚠️</span
+                  ></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">let</span> city:
+                  <span class="type">any</span> =
+                  <span class="string">"Delhi"</span>;</span
+                >
+                <span class="code-line"
+                  >city = <span class="number">21</span>;
+                  <span class="comment">// No error</span></span
+                >
+                <span class="code-line"
+                  >city = <span class="keyword">true</span>;
+                  <span class="comment">// No error</span></span
+                >
+
+                <span class="code-line"
+                  ><span class="comment"
+                    >// UNKNOWN - Type-safe alternative</span
+                  ></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">let</span> userInput:
+                  <span class="type">unknown</span> =
+                  <span class="string">"Hello"</span>;</span
+                >
+                <span class="code-line"
+                  ><span class="keyword">if</span> (<span class="keyword"
+                    >typeof</span
+                  >
+                  userInput === <span class="string">"string"</span>) {</span
+                >
+                <span class="code-line">
+                  <span class="function">console.log</span>(userInput.<span
+                    class="function"
+                    >toUpperCase</span
+                  >());</span
+                >
+                <span class="code-line">}</span>
+              </div>
+
+              <div class="warning">
+                <strong>Warning:</strong> Avoid 'any' type! It defeats
+                TypeScript's purpose. Use 'unknown' for safer type handling.
+              </div>
+
+              <div class="key-point">
+                <strong>Key Point:</strong> 'unknown' forces you to check the
+                type before use - much safer than 'any'
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Functions -->
+      <div
+        class="section"
+        data-topic="functions arrow void optional default parameters rest"
+      >
+        <div class="section-header" onclick="toggleSection(this)">
+          <h2><span class="section-icon">⚡</span> 2. Functions</h2>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="section-content">
+          <div class="section-body">
+            <div class="subsection">
+              <div class="subsection-title">Function Types</div>
+
+              <div class="code-block">
+                <span class="code-line"
+                  ><span class="comment">// Traditional Function</span></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">function</span>
+                  <span class="function">add</span>(x:
+                  <span class="type">number</span>, y:
+                  <span class="type">number</span>):
+                  <span class="type">number</span> {</span
+                >
+                <span class="code-line">
+                  <span class="keyword">return</span> x + y;</span
+                >
+                <span class="code-line">}</span>
+
+                <span class="code-line"
+                  ><span class="comment"
+                    >// Arrow Function (full syntax)</span
+                  ></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">const</span> multiply = (x:
+                  <span class="type">number</span>, y:
+                  <span class="type">number</span>):
+                  <span class="type">number</span> => {</span
+                >
+                <span class="code-line">
+                  <span class="keyword">return</span> x * y;</span
+                >
+                <span class="code-line">};</span>
+
+                <span class="code-line"
+                  ><span class="comment"
+                    >// Arrow Function (concise)</span
+                  ></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">const</span> subtract = (x:
+                  <span class="type">number</span>, y:
+                  <span class="type">number</span>):
+                  <span class="type">number</span> => x - y;</span
+                >
+
+                <span class="code-line"
+                  ><span class="comment">// VOID - No return value</span></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">const</span> log = (msg:
+                  <span class="type">string</span>):
+                  <span class="type">void</span> => {</span
+                >
+                <span class="code-line">
+                  <span class="function">console.log</span>(msg);</span
+                >
+                <span class="code-line">};</span>
+              </div>
+
+              <div class="key-point">
+                <strong>Key Point:</strong> No curly braces in arrow function =
+                implicit return
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-title">Parameter Types</div>
+
+              <div class="code-block">
+                <span class="code-line"
+                  ><span class="comment">// OPTIONAL PARAMETERS (?)</span></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">function</span>
+                  <span class="function">greet</span>(name:
+                  <span class="type">string</span>, greeting?:
+                  <span class="type">string</span>):
+                  <span class="type">string</span> {</span
+                >
+                <span class="code-line">
+                  <span class="keyword">return</span> greeting ?
+                  <span class="string">`${greeting}, ${name}!`</span> :
+                  <span class="string">`Hello, ${name}!`</span>;</span
+                >
+                <span class="code-line">}</span>
+
+                <span class="code-line"
+                  ><span class="comment">// DEFAULT PARAMETERS</span></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">function</span>
+                  <span class="function">createUser</span>(name:
+                  <span class="type">string</span>, age:
+                  <span class="type">number</span> =
+                  <span class="number">18</span>):
+                  <span class="type">string</span> {</span
+                >
+                <span class="code-line">
+                  <span class="keyword">return</span>
+                  <span class="string">`User: ${name}, Age: ${age}`</span
+                  >;</span
+                >
+                <span class="code-line">}</span>
+
+                <span class="code-line"
+                  ><span class="comment">// REST PARAMETERS (...)</span></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">function</span>
+                  <span class="function">sum</span>(...numbers:
+                  <span class="type">number[]</span>):
+                  <span class="type">number</span> {</span
+                >
+                <span class="code-line">
+                  <span class="keyword">return</span> numbers.<span
+                    class="function"
+                    >reduce</span
+                  >((acc, num) => acc + num,
+                  <span class="number">0</span>);</span
+                >
+                <span class="code-line">}</span>
+                <span class="code-line"
+                  ><span class="function">console.log</span>(<span
+                    class="function"
+                    >sum</span
+                  >(<span class="number">1</span>,
+                  <span class="number">2</span>, <span class="number">3</span>,
+                  <span class="number">4</span>,
+                  <span class="number">5</span>));
+                  <span class="comment">// Takes unlimited args</span></span
+                >
+              </div>
+
+              <div class="key-point">
+                <strong>Key Point:</strong> Optional parameters must come after
+                required ones
+              </div>
+              <div class="key-point">
+                <strong>Key Point:</strong> Rest parameters collect all
+                remaining arguments into an array
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Arrays & Objects -->
+      <div class="section" data-topic="arrays objects">
+        <div class="section-header" onclick="toggleSection(this)">
+          <h2><span class="section-icon">📊</span> 3. Arrays & Objects</h2>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="section-content">
+          <div class="section-body">
+            <div class="subsection">
+              <div class="subsection-title">Array Syntax</div>
+
+              <div class="code-block">
+                <span class="code-line"
+                  ><span class="comment">// Syntax 1: type[]</span></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">const</span> nums:
+                  <span class="type">number[]</span> = [<span class="number"
+                    >1</span
+                  >, <span class="number">2</span>,
+                  <span class="number">3</span>, <span class="number">4</span>,
+                  <span class="number">5</span>];</span
+                >
+
+                <span class="code-line"
+                  ><span class="comment"
+                    >// Syntax 2: Array&lt;type&gt;</span
+                  ></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">const</span> names:
+                  <span class="type">Array&lt;string&gt;</span> = [<span
+                    class="string"
+                    >"Rishi"</span
+                  >, <span class="string">"Amit"</span>,
+                  <span class="string">"Priya"</span>];</span
+                >
+              </div>
+
+              <div class="key-point">
+                <strong>Key Point:</strong> Both syntaxes are equivalent -
+                choose one and stay consistent
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-title">Object Types</div>
+
+              <div class="code-block">
+                <span class="code-line"
+                  ><span class="comment"
+                    >// Inline object type annotation</span
+                  ></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">const</span> person: { firstName:
+                  <span class="type">string</span>; lastName:
+                  <span class="type">string</span> } = {</span
+                >
+                <span class="code-line">
+                  firstName: <span class="string">"Rishi"</span>,</span
+                >
+                <span class="code-line">
+                  lastName: <span class="string">"Kumar"</span></span
+                >
+                <span class="code-line">};</span>
+              </div>
+
+              <div class="example">
+                <div class="example-title">Use Case</div>
+                Use inline types for one-off objects. For reusable types, use
+                Type Aliases or Interfaces.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Type Aliases -->
+      <div class="section" data-topic="type aliases optional readonly">
+        <div class="section-header" onclick="toggleSection(this)">
+          <h2><span class="section-icon">🏷️</span> 4. Type Aliases</h2>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="section-content">
+          <div class="section-body">
+            <div class="code-block">
+              <span class="code-line"
+                ><span class="keyword">type</span>
+                <span class="type">Person</span> = {</span
+              >
+              <span class="code-line">
+                firstName: <span class="type">string</span>;</span
+              >
+              <span class="code-line">
+                lastName: <span class="type">string</span>;</span
+              >
+              <span class="code-line">
+                age: <span class="type">number</span>;</span
+              >
+              <span class="code-line">
+                sex?: <span class="type">string</span>;
+                <span class="comment">// Optional (?)</span></span
+              >
+              <span class="code-line">
+                <span class="keyword">readonly</span> id:
+                <span class="type">number</span>;
+                <span class="comment">// Cannot be modified</span></span
+              >
+              <span class="code-line">}</span>
+
+              <span class="code-line"
+                ><span class="keyword">const</span> student:
+                <span class="type">Person</span> = {</span
+              >
+              <span class="code-line">
+                firstName: <span class="string">"Rishi"</span>,</span
+              >
+              <span class="code-line">
+                lastName: <span class="string">"Kumar"</span>,</span
+              >
+              <span class="code-line">
+                age: <span class="number">21</span>,</span
+              >
+              <span class="code-line"> id: <span class="number">1</span></span>
+              <span class="code-line">};</span>
+              <span class="code-line"
+                ><span class="comment"
+                  >// student.id = 2; // ❌ ERROR: Cannot reassign
+                  readonly</span
+                ></span
+              >
+            </div>
+
+            <div class="key-point">
+              <strong>Key Point:</strong> Type aliases promote code reuse and
+              readability
+            </div>
+            <div class="key-point">
+              <strong>Key Point:</strong> Use '?' for optional properties,
+              'readonly' for immutable properties
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Union & Literal Types -->
+      <div class="section" data-topic="union literal types">
+        <div class="section-header" onclick="toggleSection(this)">
+          <h2><span class="section-icon">🔀</span> 5. Union & Literal Types</h2>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="section-content">
+          <div class="section-body">
+            <div class="subsection">
+              <div class="subsection-title">Union Types (|)</div>
+
+              <div class="code-block">
+                <span class="code-line"
+                  ><span class="comment"
+                    >// Variable can be one of multiple types</span
+                  ></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">let</span> password:
+                  <span class="type">string</span> |
+                  <span class="type">number</span>;</span
+                >
+                <span class="code-line"
+                  >password = <span class="string">"1234"</span>;
+                  <span class="comment">// ✅ Valid</span></span
+                >
+                <span class="code-line"
+                  >password = <span class="number">1234</span>;
+                  <span class="comment">// ✅ Valid</span></span
+                >
+                <span class="code-line"
+                  ><span class="comment"
+                    >// password = true; // ❌ ERROR</span
+                  ></span
+                >
+              </div>
+
+              <div class="key-point">
+                <strong>Key Point:</strong> Use | to allow multiple types for a
+                variable
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-title">Literal Types</div>
+
+              <div class="code-block">
+                <span class="code-line"
+                  ><span class="comment"
+                    >// Variable must be one of specific exact values</span
+                  ></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">let</span> userType:
+                  <span class="string">"admin"</span> |
+                  <span class="string">"user"</span> |
+                  <span class="string">"guest"</span>;</span
+                >
+                <span class="code-line"
+                  >userType = <span class="string">"admin"</span>;
+                  <span class="comment">// ✅ Valid</span></span
+                >
+                <span class="code-line"
+                  >userType = <span class="string">"user"</span>;
+                  <span class="comment">// ✅ Valid</span></span
+                >
+                <span class="code-line"
+                  ><span class="comment"
+                    >// userType = "superuser"; // ❌ ERROR</span
+                  ></span
+                >
+              </div>
+
+              <div class="key-point">
+                <strong>Key Point:</strong> Literal types restrict values to
+                exact matches - great for configurations
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6: Tuples -->
+      <div class="section" data-topic="tuples">
+        <div class="section-header" onclick="toggleSection(this)">
+          <h2><span class="section-icon">📐</span> 6. Tuples</h2>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="section-content">
+          <div class="section-body">
+            <div class="code-block">
+              <span class="code-line"
+                ><span class="comment"
+                  >// Fixed-length array with position-specific types</span
+                ></span
+              >
+              <span class="code-line"
+                ><span class="keyword">let</span> myTuple: [<span class="type"
+                  >number</span
+                >, <span class="type">string</span>,
+                <span class="type">boolean</span>] = [<span class="number"
+                  >1</span
+                >, <span class="string">"Rishi"</span>,
+                <span class="keyword">true</span>];</span
+              >
+              <span class="code-line"
+                ><span class="keyword">let</span> [first, second, third] =
+                myTuple; <span class="comment">// Destructuring</span></span
+              >
+              <span class="code-line"
+                ><span class="comment"
+                  >// myTuple = [true, "Rishi", 1]; // ❌ ERROR: Order
+                  matters!</span
+                ></span
+              >
+            </div>
+
+            <div class="key-point">
+              <strong>Key Point:</strong> Like arrays but with fixed length and
+              position-specific types
+            </div>
+
+            <div class="example">
+              <div class="example-title">Use Case</div>
+              Perfect for returning multiple values:
+              <code>function getCoords(): [number, number]</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 7: Enums -->
+      <div class="section" data-topic="enums">
+        <div class="section-header" onclick="toggleSection(this)">
+          <h2><span class="section-icon">📝</span> 7. Enums</h2>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="section-content">
+          <div class="section-body">
+            <div class="code-block">
+              <span class="code-line"
+                ><span class="keyword">enum</span>
+                <span class="type">Direction</span> {</span
+              >
+              <span class="code-line">
+                Up, <span class="comment">// 0</span></span
+              >
+              <span class="code-line">
+                Down, <span class="comment">// 1</span></span
+              >
+              <span class="code-line">
+                Left, <span class="comment">// 2</span></span
+              >
+              <span class="code-line">
+                Right <span class="comment">// 3</span></span
+              >
+              <span class="code-line">}</span>
+
+              <span class="code-line"
+                ><span class="comment">// Custom enum values</span></span
+              >
+              <span class="code-line"
+                ><span class="keyword">enum</span>
+                <span class="type">StatusCode</span> {</span
+              >
+              <span class="code-line">
+                Success = <span class="number">200</span>,</span
+              >
+              <span class="code-line">
+                NotFound = <span class="number">404</span>,</span
+              >
+              <span class="code-line">
+                ServerError = <span class="number">500</span></span
+              >
+              <span class="code-line">}</span>
+            </div>
+
+            <div class="key-point">
+              <strong>Key Point:</strong> Auto-numbered from 0, or you can set
+              custom values
+            </div>
+
+            <div class="example">
+              <div class="example-title">Use Case</div>
+              When you have a fixed set of related constants (directions,
+              statuses, colors, etc.)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 8: Interfaces -->
+      <div class="section" data-topic="interfaces">
+        <div class="section-header" onclick="toggleSection(this)">
+          <h2><span class="section-icon">🔌</span> 8. Interfaces</h2>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="section-content">
+          <div class="section-body">
+            <div class="code-block">
+              <span class="code-line"
+                ><span class="keyword">interface</span>
+                <span class="type">Vehicle</span> {</span
+              >
+              <span class="code-line">
+                brand: <span class="type">string</span>;</span
+              >
+              <span class="code-line">
+                model: <span class="type">string</span>;</span
+              >
+              <span class="code-line">
+                year: <span class="type">number</span>;</span
+              >
+              <span class="code-line">
+                <span class="function">start</span>():
+                <span class="type">void</span>;
+                <span class="comment">// Method signature</span></span
+              >
+              <span class="code-line">}</span>
+
+              <span class="code-line"
+                ><span class="keyword">const</span> myCar:
+                <span class="type">Vehicle</span> = {</span
+              >
+              <span class="code-line">
+                brand: <span class="string">"Toyota"</span>,</span
+              >
+              <span class="code-line">
+                model: <span class="string">"Camry"</span>,</span
+              >
+              <span class="code-line">
+                year: <span class="number">2023</span>,</span
+              >
+              <span class="code-line">
+                <span class="function">start</span>() {</span
+              >
+              <span class="code-line">
+                <span class="function">console.log</span>(<span class="string"
+                  >"Car started!"</span
+                >);</span
+              >
+              <span class="code-line"> }</span>
+              <span class="code-line">};</span>
+            </div>
+
+            <div class="key-point">
+              <strong>Key Point:</strong> Interfaces can be extended and
+              implemented by classes
+            </div>
+
+            <div class="example">
+              <div class="example-title">Interfaces vs Type Aliases</div>
+              Both define object shapes. Interfaces are better for OOP (can
+              extend/implement), Type Aliases are more flexible (can use unions,
+              intersections).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 9: Generics -->
+      <div class="section" data-topic="generics generic template">
+        <div class="section-header" onclick="toggleSection(this)">
+          <h2><span class="section-icon">🎯</span> 9. Generics</h2>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="section-content">
+          <div class="section-body">
+            <div class="subsection">
+              <div class="subsection-title">The Problem</div>
+
+              <div class="code-block">
+                <span class="code-line"
+                  ><span class="comment"
+                    >// ⚠️ Repetitive! Need separate function for each
+                    type</span
+                  ></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">const</span> printString = (x:
+                  <span class="type">string</span>) =>
+                  <span class="function">console.log</span>(x);</span
+                >
+                <span class="code-line"
+                  ><span class="keyword">const</span> printNumber = (x:
+                  <span class="type">number</span>) =>
+                  <span class="function">console.log</span>(x);</span
+                >
+                <span class="code-line"
+                  ><span class="keyword">const</span> printBoolean = (x:
+                  <span class="type">boolean</span>) =>
+                  <span class="function">console.log</span>(x);</span
+                >
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-title">The Solution: Generics</div>
+
+              <div class="code-block">
+                <span class="code-line"
+                  ><span class="comment"
+                    >// &lt;T&gt; is a type variable - works with any
+                    type!</span
+                  ></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">function</span>
+                  <span class="function">printInfo</span>&lt;<span class="type"
+                    >T</span
+                  >&gt;(x: <span class="type">T</span>):
+                  <span class="type">T</span> {</span
+                >
+                <span class="code-line">
+                  <span class="keyword">return</span> x;</span
+                >
+                <span class="code-line">}</span>
+
+                <span class="code-line"
+                  ><span class="function">console.log</span>(<span
+                    class="function"
+                    >printInfo</span
+                  >&lt;<span class="type">string</span>&gt;(<span class="string"
+                    >"Rishi"</span
+                  >)); <span class="comment">// T = string</span></span
+                >
+                <span class="code-line"
+                  ><span class="function">console.log</span>(<span
+                    class="function"
+                    >printInfo</span
+                  >&lt;<span class="type">number</span>&gt;(<span class="number"
+                    >21</span
+                  >)); <span class="comment">// T = number</span></span
+                >
+                <span class="code-line"
+                  ><span class="function">console.log</span>(<span
+                    class="function"
+                    >printInfo</span
+                  >&lt;<span class="type">boolean</span>&gt;(<span
+                    class="keyword"
+                    >true</span
+                  >)); <span class="comment">// T = boolean</span></span
+                >
+
+                <span class="code-line"
+                  ><span class="comment">// Generic array function</span></span
+                >
+                <span class="code-line"
+                  ><span class="keyword">function</span>
+                  <span class="function">getFirst</span>&lt;<span class="type"
+                    >T</span
+                  >&gt;(arr: <span class="type">T[]</span>):
+                  <span class="type">T</span> |
+                  <span class="type">undefined</span> {</span
+                >
+                <span class="code-line">
+                  <span class="keyword">return</span> arr[<span class="number"
+                    >0</span
+                  >];</span
+                >
+                <span class="code-line">}</span>
+              </div>
+
+              <div class="key-point">
+                <strong>Key Point:</strong> &lt;T&gt; is a type variable making
+                functions work with any type while staying type-safe
+              </div>
+              <div class="key-point">
+                <strong>Key Point:</strong> Write once, use with multiple types
+                - that's the power of generics!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 10: Type Narrowing -->
+      <div class="section" data-topic="type narrowing guards typeof">
+        <div class="section-header" onclick="toggleSection(this)">
+          <h2><span class="section-icon">🎭</span> 10. Type Narrowing</h2>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="section-content">
+          <div class="section-body">
+            <div class="code-block">
+              <span class="code-line"
+                ><span class="keyword">function</span>
+                <span class="function">processValue</span>(value:
+                <span class="type">string</span> |
+                <span class="type">number</span>) {</span
+              >
+              <span class="code-line">
+                <span class="keyword">if</span> (<span class="keyword"
+                  >typeof</span
+                >
+                value === <span class="string">"string"</span>) {</span
+              >
+              <span class="code-line">
+                <span class="comment"
+                  >// TypeScript knows 'value' is string here</span
+                ></span
+              >
+              <span class="code-line">
+                <span class="function">console.log</span>(value.<span
+                  class="function"
+                  >toUpperCase</span
+                >());</span
+              >
+              <span class="code-line">
+                } <span class="keyword">else</span> {</span
+              >
+              <span class="code-line">
+                <span class="comment"
+                  >// TypeScript knows 'value' is number here</span
+                ></span
+              >
+              <span class="code-line">
+                <span class="function">console.log</span>(value.<span
+                  class="function"
+                  >toFixed</span
+                >(<span class="number">2</span>));</span
+              >
+              <span class="code-line"> }</span>
+              <span class="code-line">}</span>
+            </div>
+
+            <div class="key-point">
+              <strong>Key Point:</strong> TypeScript narrows types based on type
+              guards (typeof, instanceof, in, etc.)
+            </div>
+
+            <div class="example">
+              <div class="example-title">Type Guards</div>
+              <ul style="margin-left: 1.5rem; margin-top: 0.5rem">
+                <li><code>typeof</code> - Check primitive types</li>
+                <li><code>instanceof</code> - Check class instances</li>
+                <li><code>in</code> - Check if property exists</li>
+                <li>Custom type guards - User-defined functions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="summary">
+        <h2>📝 Quick Revision Checklist</h2>
+        <div class="checklist">
+          <div class="checklist-item">Basic Types: string, number, boolean</div>
+          <div class="checklist-item">
+            Special Types: any (avoid!), unknown (safer)
+          </div>
+          <div class="checklist-item">Functions: Traditional, Arrow, Void</div>
+          <div class="checklist-item">Parameters: Optional, Default, Rest</div>
+          <div class="checklist-item">Arrays: type[] or Array&lt;type&gt;</div>
+          <div class="checklist-item">Type Aliases: Reusable custom types</div>
+          <div class="checklist-item">
+            Union Types: value can be type1 | type2
+          </div>
+          <div class="checklist-item">
+            Literal Types: exact "value1" | "value2"
+          </div>
+          <div class="checklist-item">
+            Tuples: Fixed-length, position-specific
+          </div>
+          <div class="checklist-item">Enums: Named constants</div>
+          <div class="checklist-item">Interfaces: Object contracts</div>
+          <div class="checklist-item">
+            Generics: Type-safe reusable functions &lt;T&gt;
+          </div>
+          <div class="checklist-item">
+            Type Narrowing: Refining with type guards
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>📚 TypeScript Revision Notes - Last Updated: December 2025</p>
+      <p style="margin-top: 0.5rem">Made with 💙 for easy learning</p>
+    </footer>
+
+    <script>
+      // Toggle section collapse
+      function toggleSection(header) {
+        const section = header.parentElement;
+        section.classList.toggle("collapsed");
+      }
+
+      // Search functionality
+      const searchInput = document.getElementById("searchInput");
+      searchInput.addEventListener("input", function (e) {
+        const searchTerm = e.target.value.toLowerCase().trim();
+        const sections = document.querySelectorAll(".section");
+
+        sections.forEach((section) => {
+          const topic = section.getAttribute("data-topic") || "";
+          const text = section.textContent.toLowerCase();
+
+          if (
+            searchTerm === "" ||
+            topic.includes(searchTerm) ||
+            text.includes(searchTerm)
+          ) {
+            section.style.display = "block";
+            // Auto-expand matching sections
+            if (searchTerm !== "") {
+              section.classList.remove("collapsed");
+            }
+          } else {
+            section.style.display = "none";
+          }
+        });
+
+        // Show message if no results
+        const visibleSections = Array.from(sections).filter(
+          (s) => s.style.display !== "none"
+        );
+        if (visibleSections.length === 0 && searchTerm !== "") {
+          // Could add a "no results" message here
+        }
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener("keydown", function (e) {
+        // Ctrl/Cmd + K to focus search
+        if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+          e.preventDefault();
+          searchInput.focus();
+        }
+
+        // Escape to clear search
+        if (e.key === "Escape") {
+          searchInput.value = "";
+          searchInput.dispatchEvent(new Event("input"));
+          searchInput.blur();
+        }
+      });
+
+      // Smooth scroll to top on page load
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    </script>
+  </body>
+</html>

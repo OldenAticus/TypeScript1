@@ -1,0 +1,14 @@
+{
+  "name": "typescript-practice",
+  "version": "1.0.0",
+  "description": "TypeScript practice project",
+  "scripts": {
+    "dev": "ts-node 1.ts",
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
